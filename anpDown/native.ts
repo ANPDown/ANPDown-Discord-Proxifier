@@ -1507,7 +1507,7 @@ function paisPermitido(proxy: string, opcoes: Opcoes) {
     const pais = analisada ? paisDe(analisada) : paisPorProxy.get(proxy);
     if (!pais || PAISES_SEMPRE_BLOQUEADOS.includes(pais)) return false;
 
-    // Fora de Américas e Europa nada passa, mesmo que a lista antiga tenha guardado.
+    // Fora das Américas nada passa, mesmo que a lista antiga tenha guardado.
     if (!CODIGOS_PERMITIDOS.includes(pais)) return false;
 
     const escolhidos = opcoes.paisesPermitidos.filter(c => CODIGOS_PERMITIDOS.includes(c));
